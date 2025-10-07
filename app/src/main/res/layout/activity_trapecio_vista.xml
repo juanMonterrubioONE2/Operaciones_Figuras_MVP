@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <!-- Título -->
+    <TextView
+        android:id="@+id/txtTitulo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Trapecio"
+        android:textSize="30sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:layout_marginBottom="30dp" />
+
+    <!-- Base Mayor -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Base Mayor:"
+        android:textSize="18sp"
+        android:layout_marginBottom="5dp" />
+
+    <EditText
+        android:id="@+id/edtBaseMayor"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Ingresa base mayor"
+        android:textSize="18sp"
+        android:layout_marginBottom="20dp" />
+
+    <!-- Base Menor -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Base Menor:"
+        android:textSize="18sp"
+        android:layout_marginBottom="5dp" />
+
+    <EditText
+        android:id="@+id/edtBaseMenor"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Ingresa base menor"
+        android:textSize="18sp"
+        android:layout_marginBottom="20dp" />
+
+    <!-- Altura -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Altura:"
+        android:textSize="18sp"
+        android:layout_marginBottom="5dp" />
+
+    <EditText
+        android:id="@+id/edtAltura"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Ingresa altura"
+        android:textSize="18sp"
+        android:layout_marginBottom="20dp" />
+
+    <!-- Lado Izquierdo -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Lado Izquierdo:"
+        android:textSize="18sp"
+        android:layout_marginBottom="5dp" />
+
+    <EditText
+        android:id="@+id/edtLadoIzquierdo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Ingresa lado izquierdo"
+        android:textSize="18sp"
+        android:layout_marginBottom="20dp" />
+
+    <!-- Lado Derecho -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Lado Derecho:"
+        android:textSize="18sp"
+        android:layout_marginBottom="5dp" />
+
+    <EditText
+        android:id="@+id/edtLadoDerecho"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Ingresa lado derecho"
+        android:textSize="18sp"
+        android:layout_marginBottom="30dp" />
+
+    <!-- Botón Área -->
+    <Button
+        android:id="@+id/btnArea"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="CALCULAR ÁREA"
+        android:textSize="20sp"
+        android:layout_marginBottom="10dp" />
+
+    <!-- Botón Perímetro -->
+    <Button
+        android:id="@+id/btnPerimetro"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="CALCULAR PERÍMETRO"
+        android:textSize="20sp"
+        android:layout_marginBottom="30dp" />
+
+    <!-- Resultado Área -->
+    <TextView
+        android:id="@+id/txtArea"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Área: "
+        android:textSize="20sp"
+        android:layout_marginBottom="20dp" />
+
+    <!-- Resultado Perímetro -->
+    <TextView
+        android:id="@+id/txtPerimetro"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Perímetro: "
+        android:textSize="20sp" />
+
+</LinearLayout>
