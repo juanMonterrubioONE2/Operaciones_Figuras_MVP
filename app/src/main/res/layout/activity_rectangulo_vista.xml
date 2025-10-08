@@ -94,6 +94,14 @@
             android:textSize="20sp"
             android:textStyle="bold"
             android:layout_marginTop="50px"/>
+        <Button
+            android:id="@+id/btnRetorno"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Retornar"
+            tools:layout_editor_absoluteX="244dp"
+            tools:layout_editor_absoluteY="567dp" />
+
     </LinearLayout>
 
 

@@ -1,58 +1,54 @@
 package com.example.operaciones_figuras_mvp.Vista
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
 import android.widget.TextView
+import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import com.example.operaciones_figuras_mvp.Contrato.TrapecioContrato
 import com.example.operaciones_figuras_mvp.Presentador.TrapecioPresentador
 import com.example.operaciones_figuras_mvp.R
 
 class TrapecioVista : AppCompatActivity(), TrapecioContrato.TrapecioVista {
 
-    private lateinit var edtBaseMayor: EditText
-    private lateinit var edtBaseMenor: EditText
-    private lateinit var edtAltura: EditText
-    private lateinit var edtLadoIzquierdo: EditText
-    private lateinit var edtLadoDerecho: EditText
-    private lateinit var btnArea: Button
-    private lateinit var btnPerimetro: Button
     private lateinit var txtArea: TextView
     private lateinit var txtPerimetro: TextView
-
     private lateinit var presentador: TrapecioContrato.TrapecioPresentador
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_trapecio_vista) // Debe ir PRIMERO:cite[2]
+        enableEdgeToEdge()
+        setContentView(R.layout.activity_trapecio_vista)
 
-        inicializarVistas()
-        inicializarPresentador()
-        configurarListeners()
-    }
+        // Inicializamos los componentes
+        val edtBaseMayor = findViewById<EditText>(R.id.edtBaseMayor)
+        val edtBaseMenor = findViewById<EditText>(R.id.edtBaseMenor)
+        val edtAltura = findViewById<EditText>(R.id.edtAltura)
+        val edtLadoIzquierdo = findViewById<EditText>(R.id.edtLadoIzquierdo)
+        val edtLadoDerecho = findViewById<EditText>(R.id.edtLadoDerecho)
+        val btnArea = findViewById<Button>(R.id.btnArea)
+        val btnPerimetro = findViewById<Button>(R.id.btnPerimetro)
+        txtArea = findViewById<TextView>(R.id.txtArea)
+        txtPerimetro = findViewById<TextView>(R.id.txtPerimetro)
+        val btnRetorno = findViewById<Button>(R.id.btnRetorno)
 
-    private fun inicializarVistas() {
-        edtBaseMayor = findViewById(R.id.edtBaseMayor)
-        edtBaseMenor = findViewById(R.id.edtBaseMenor)
-        edtAltura = findViewById(R.id.edtAltura)
-        edtLadoIzquierdo = findViewById(R.id.edtLadoIzquierdo)
-        edtLadoDerecho = findViewById(R.id.edtLadoDerecho)
-        btnArea = findViewById(R.id.btnArea)
-        btnPerimetro = findViewById(R.id.btnPerimetro)
-        txtArea = findViewById(R.id.txtArea)
-        txtPerimetro = findViewById(R.id.txtPerimetro)
-    }
-
-    private fun inicializarPresentador() {
+        // Inicializamos al presentador
         presentador = TrapecioPresentador(this)
-    }
 
-    private fun configurarListeners() {
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            insets
+        }
+
         btnArea.setOnClickListener {
-            val baseMayor = obtenerNumero(edtBaseMayor)
-            val baseMenor = obtenerNumero(edtBaseMenor)
-            val altura = obtenerNumero(edtAltura)
+            val baseMayor = edtBaseMayor.text.toString().toFloatOrNull()
+            val baseMenor = edtBaseMenor.text.toString().toFloatOrNull()
+            val altura = edtAltura.text.toString().toFloatOrNull()
 
             if (baseMayor != null && baseMenor != null && altura != null) {
                 presentador.calcularArea(baseMayor, baseMenor, altura)
@@ -62,10 +58,10 @@ class TrapecioVista : AppCompatActivity(), TrapecioContrato.TrapecioVista {
         }
 
         btnPerimetro.setOnClickListener {
-            val baseMayor = obtenerNumero(edtBaseMayor)
-            val baseMenor = obtenerNumero(edtBaseMenor)
-            val ladoIzquierdo = obtenerNumero(edtLadoIzquierdo)
-            val ladoDerecho = obtenerNumero(edtLadoDerecho)
+            val baseMayor = edtBaseMayor.text.toString().toFloatOrNull()
+            val baseMenor = edtBaseMenor.text.toString().toFloatOrNull()
+            val ladoIzquierdo = edtLadoIzquierdo.text.toString().toFloatOrNull()
+            val ladoDerecho = edtLadoDerecho.text.toString().toFloatOrNull()
 
             if (baseMayor != null && baseMenor != null && ladoIzquierdo != null && ladoDerecho != null) {
                 presentador.calcularPerimetro(baseMayor, baseMenor, ladoIzquierdo, ladoDerecho)
@@ -73,16 +69,10 @@ class TrapecioVista : AppCompatActivity(), TrapecioContrato.TrapecioVista {
                 showError("Faltan datos para calcular el perímetro")
             }
         }
-    }
 
-    private fun obtenerNumero(editText: EditText): Float? {
-        val texto = editText.text.toString()
-        if (texto.isEmpty()) return null
-
-        return try {
-            texto.toFloat()
-        } catch (e: NumberFormatException) {
-            null
+        btnRetorno.setOnClickListener {
+            val intent = Intent(this, MenuFiguras::class.java)
+            startActivity(intent)
         }
     }
 

@@ -1,5 +1,6 @@
 package com.example.operaciones_figuras_mvp.Vista
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
@@ -25,6 +26,7 @@ class MainActivity : AppCompatActivity(), TrianguloContrato.Vista {
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
 
+
         //inicializamos los componentes que vamos a utilizar
         val txtl1=findViewById<EditText>(R.id.edtl1)
         val txtl2=findViewById<EditText>(R.id.edtl2)
@@ -33,9 +35,11 @@ class MainActivity : AppCompatActivity(), TrianguloContrato.Vista {
         val btnPerimetro=findViewById<Button>(R.id.btnPerimetro)
         val btnTipo=findViewById<Button>(R.id.btnTipo)
         txvRes=findViewById<TextView>(R.id.txvRes)
+        val btnRetorno = findViewById<Button>(R.id.btnRetorno)
 
         //inicializamos al presentador
         presentador= TrianguloPresentador(this)
+
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
@@ -62,6 +66,10 @@ class MainActivity : AppCompatActivity(), TrianguloContrato.Vista {
             val l2=txtl2.text.toString().toFloat()
             val l3=txtl3.text.toString().toFloat()
             presentador.tipo(l1,l2,l3)
+        }
+        btnRetorno.setOnClickListener {
+            val intent= Intent(this, MenuFiguras::class.java)
+            startActivity(intent)
         }
 
     }

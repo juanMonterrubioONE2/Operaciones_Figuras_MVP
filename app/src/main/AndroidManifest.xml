@@ -11,11 +11,18 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Operaciones_Figuras_MVP">
+
+
+        <activity
+            android:name=".Vista.MenuFiguras"
+            android:exported="true" >
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
         <activity
             android:name=".Vista.TrapecioVista"
-            android:exported="false" />
-        <activity
-            android:name=".circulo_vista"
             android:exported="false" />
         <activity
             android:name=".Vista.CirculoVista"
@@ -25,13 +32,7 @@
             android:exported="false" />
         <activity
             android:name=".Vista.MainActivity"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
+            android:exported="false"/>
 
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-        </activity>
     </application>
-
 </manifest>

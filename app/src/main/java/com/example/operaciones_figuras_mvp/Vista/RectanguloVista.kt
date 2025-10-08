@@ -1,5 +1,6 @@
 package com.example.operaciones_figuras_mvp.Vista
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.EditText
@@ -37,6 +38,7 @@ class RectanguloVista: AppCompatActivity(), RectanguloContrato.RectanguloVista {
         btnPerimetro=findViewById<Button>(R.id.btnShowPerimetro)
         txtArea=findViewById<TextView>(R.id.txvArea)
         txtPerimetro=findViewById<TextView>(R.id.txvPerimetro)
+        val btnRetorno = findViewById<Button>(R.id.btnRetorno)
         //inicializamos el presentador
         presentador= RectanguloPresentador(this)
 
@@ -44,6 +46,10 @@ class RectanguloVista: AppCompatActivity(), RectanguloContrato.RectanguloVista {
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
+        }
+        btnRetorno.setOnClickListener {
+            val intent= Intent(this, MenuFiguras::class.java)
+            startActivity(intent)
         }
 
         //configuramos el listener del boton para mostrar el area

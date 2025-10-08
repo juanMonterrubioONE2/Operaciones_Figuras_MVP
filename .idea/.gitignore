@@ -1,0 +1,16 @@
+gitignore
+# Archivos y carpetas generados por el IDE (Android Studio / IntelliJ)
+.idea/
+.gradle/
+*.iml
+local.properties
+build/
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+# Añade los cambios correctos (incluyendo el .gitignore)
+git add .
+
+# Haz el commit
+git commit -m "Solucionado .gitignore y eliminado archivos del IDE del repositorio"
